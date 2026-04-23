@@ -1,0 +1,6 @@
+#!/bin/sh
+venv/bin/ruff check . || exit 1
+venv/bin/pytest
+code=$?
+# exit code 5 = no tests collected (fine); anything else blocks the commit
+[ $code -eq 0 ] || [ $code -eq 5 ] || exit $code
